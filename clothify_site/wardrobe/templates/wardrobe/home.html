@@ -1,0 +1,99 @@
+{% extends 'wardrobe/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: url("{{ MEDIA_URL }}products/background.jpg") no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .overlay {
+        background-color: rgba(255, 192, 203, 0.85); /* Soft pink overlay */
+        padding: 60px 0;
+    }
+
+    .hero-text {
+        text-align: center;
+        color: #fff;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .hero-text p {
+        font-size: 1.2rem;
+    }
+
+    .category-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+    }
+
+    .category-card:hover {
+        transform: scale(1.05);
+    }
+
+    .category-card img {
+        border-radius: 10px;
+        margin-bottom: 15px;
+        max-height: 200px;
+        object-fit: cover;
+    }
+</style>
+
+<div class="overlay">
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-text mb-5">
+            <h1>Welcome to Clothify Boutique</h1>
+            <p>Your one-stop shop for elegant dresses, ethnic wear, and accessories.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-light btn-lg mt-3">Shop Now</a>
+        </div>
+
+        <!-- Categories Section -->
+        <!-- <h2 class="text-center mb-4" style="color:#d63384;">Our Collections</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="category-card">
+                    <img src="{{ MEDIA_URL }}products/saree.jpg" class="img-fluid" alt="Sarees">
+                    <h4>Sarees</h4>
+                    <p>Traditional elegance with a modern touch.</p> -->
+                <!-- </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="category-card">
+                    <img src="{{ MEDIA_URL }}products/dress.jpg" class="img-fluid" alt="Dresses">
+                    <h4>Dresses</h4>
+                    <p>From casual to party, find your perfect dress.</p>
+                </div>
+            </div> -->
+            <!-- <div class="col-md-4 mb-4">
+                <div class="category-card">
+                    <img src="{{ MEDIA_URL }}products/accessories.jpg" class="img-fluid" alt="Accessories">
+                    <h4>Accessories</h4>
+                    <p>Complete your look with our stunning accessories.</p>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- About Section -->
+        <div class="text-center mt-5">
+            <h2 style="color:#d63384;">About Us</h2>
+            <p class="mt-3" style="color:white; max-width:700px; margin:auto;">
+                At Clothify Boutique, we believe fashion is more than just clothing—it’s a way to express yourself.  
+                We bring you carefully curated collections with premium quality and timeless designs.  
+                Whether you're dressing for a wedding, a party, or just a casual day out, we've got you covered.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'wardrobe/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fff0f5;
+    }
+    .logout-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+        padding: 30px;
+        text-align: center;
+    }
+    .logout-card h1 {
+        color: #ff69b4;
+        font-weight: bold;
+    }
+    .btn-pink {
+        background-color: #ff69b4;
+        color: white;
+        font-weight: bold;
+        border-radius: 30px;
+        padding: 10px 20px;
+    }
+    .btn-pink:hover {
+        background-color: #ff4da6;
+        color: white;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="logout-card">
+                <h1>See you soon! 💕</h1>
+                <p class="mb-4">You have been successfully logged out.</p>
+                <a href="{% url 'login' %}" class="btn btn-pink">Login Again</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

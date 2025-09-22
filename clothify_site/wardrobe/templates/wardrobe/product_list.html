@@ -1,0 +1,56 @@
+{% extends 'wardrobe/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #ffe6f0; /* Soft pink background */
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .product-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card img {
+        border-radius: 10px;
+        margin-bottom: 15px;
+        height: 250px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .price {
+        color: #d63384;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="container py-5">
+    <h2 class="text-center mb-5" style="color:#d63384;">Our Products</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="product-card">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                <h4>{{ product.name }}</h4>
+                <p>{{ product.description|truncatewords:15 }}</p>
+                <p class="price">₹{{ product.price }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No products available at the moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

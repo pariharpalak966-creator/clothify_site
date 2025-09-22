@@ -1,0 +1,56 @@
+{% extends 'wardrobe/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #fff0f5;
+    }
+    .login-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+        padding: 30px;
+    }
+    .login-card h1 {
+        color: #ff69b4;
+        font-weight: bold;
+    }
+    .btn-pink {
+        background-color: #ff69b4;
+        color: white;
+        font-weight: bold;
+        border-radius: 30px;
+        padding: 10px 20px;
+    }
+    .btn-pink:hover {
+        background-color: #ff4da6;
+        color: white;
+    }
+    label {
+        font-weight: 500;
+        color: #d63384;
+    }
+    input {
+        border-radius: 10px !important;
+        border: 1px solid #ffb6c1 !important;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="login-card">
+                <h1 class="text-center mb-4">💖 Login</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-pink w-100">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
